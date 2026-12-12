@@ -20,7 +20,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^26.6.6",
     "passkit-generator": "^3.7.0",
-    "typescript": "^5.6.3",
+    "typescript": "^7.0.2",
     "vite": "^6.0.0"
   }
 }
