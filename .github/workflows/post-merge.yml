@@ -53,7 +53,7 @@ jobs:
       web: ${{ steps.plan.outputs.web }}
       expected: ${{ steps.plan.outputs.expected }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name == 'push' && github.sha || inputs.target_branch || github.ref_name }}
           fetch-depth: 0
@@ -109,7 +109,7 @@ jobs:
       run:
         working-directory: apps/ios
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.plan.outputs.sha }}
       - uses: maxim-lobanov/setup-xcode@v1
@@ -129,7 +129,7 @@ jobs:
           UDID: ${{ steps.build.outputs.udid }}
           QUARANTINE: ${{ needs.plan.outputs.quarantine == 'true' && '--include-quarantine' || '' }}
         run: bash ../../.github/scripts/ios-test.sh ui-shard-${{ matrix.shard }} shard ${{ matrix.shard }} $QUARANTINE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results-ios-${{ matrix.shard }}
@@ -138,7 +138,7 @@ jobs:
             apps/ios/results/*.log
             apps/ios/build.log
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: xcresult-shard-${{ matrix.shard }}
@@ -177,11 +177,11 @@ jobs:
       statuses: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.plan.outputs.branch }}
           fetch-depth: 0
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: results-*
           path: ${{ runner.temp }}/artifacts
@@ -201,7 +201,7 @@ jobs:
           EXPECTED: ${{ needs.plan.outputs.expected }}
           RESULTS_DIR: ${{ runner.temp }}/results
         run: node .github/scripts/post-merge.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: verdict

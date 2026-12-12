@@ -27,7 +27,7 @@ jobs:
       IS_RELEASE: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
       IPA_NAME: ${{ github.event_name == 'push' && format('JOEYY-{0}', github.ref_name) || format('JOEYY-dry-run-{0}', github.run_number) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Release only a verified commit
         if: env.IS_RELEASE == 'true'
         env:
@@ -75,7 +75,7 @@ jobs:
           ls -lh "$IPA_NAME.ipa"
       - name: Upload IPA (dry run)
         if: env.IS_RELEASE != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.IPA_NAME }}
           path: apps/ios/${{ env.IPA_NAME }}.ipa

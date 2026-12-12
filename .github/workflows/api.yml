@@ -52,10 +52,10 @@ jobs:
       PGPASSWORD: joeyy
       PGSSLMODE: disable
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -84,7 +84,7 @@ jobs:
             const status = broken.length ? "failed" : o === "success" ? "passed" : "error";
             console.log(JSON.stringify({ suite: "api-tests", status, broken, flaky: [], infra: [], missing: [] }));
           ' > "$RUNNER_TEMP/results/api-tests.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && inputs.report
         with:
           name: results-api
@@ -100,7 +100,7 @@ jobs:
       run:
         working-directory: services/api
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
       - name: Build
